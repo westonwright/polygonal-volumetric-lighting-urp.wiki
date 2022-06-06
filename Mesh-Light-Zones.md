@@ -44,16 +44,28 @@ If it doesn't work at first, try entering play mode.
 ### Extinction Color
 
 # How it works
-Producing the volumetric lighting effect is a multi-step process which can be simplified as: 
+Producing the volumetric lighting effect is a multi-step process that can be simplified as: 
 * Detect edges in the shadow map  
 * Tesselate a plane along detected edges  
 * Project the mesh into the scene and use it to gather depth data  
 * Use the depth data to calculate atmospheric conditions for each texel  
 * Overlay the atmosphere onto the camera's output  
 
-These steps are covered in depth below: 
+These steps are covered in-depth below: 
 ## Sampling the Shadow Map
-light to world to shadow etc.
+In order to perform edge detection on the shadow map, we must find a way to seamlessly combine all cascades contained within the shadow map. Each cascade exists in its own coordinate space, so we need to be able to translate from cascade-space coordinates to world-space, light-space, and texture-space.
+For clarity, let's define each coordinate space we'll be using:
+* World-Space
+  > World-space is simply the global coordinate system used by Unity. Each shadow cascade has a world-space position as well as the light zone being rendered.
+* Cascade-Space
+  > Cascade-space is the coordinate system defined by each cascade in the shadow map. Shadows are orthographically projected along the direction of their light source, so each cascade will have the same rotation. However, cascades vary in their scale and translation depending on the area they are trying to cover.
+* Light-Space
+  > Light-space in this case is essentially world-space that is aligned to the direction of the main light. We can use this to get a normalized light-depth from each cascade.
+* Texture-Space
+  > Texture-space is equivalent to the UV coordinates of our soon-to-be Laplacian map. Our ultimate goal is to translate shadow data from texture space to cascade space. The Laplacian map exists in light-space.  
+
+It may be difficult to picture, but the basic process is to get the light-space position of each texel in our Laplacian map. This does not have any depth (y-axis) information. We then translate that to world space and then to shadow space for each shadow cascade. Once we have done this, we can sample each cascade's depth. Using this depth (y-axis) along with the shadow coordinates we obtained earlier, we can transform back into world space to get coordinates that have been projected along the shadow's direction. We use this to compare distances along with various other calculations to determine which cascade can provide the best results (smaller cascades are preferable because they are higher resolution). Once everything has been filtered out, we are left with a single world-space position which we transform into light-space to get its depth (y-axis) relative to the light. 
+
 ## Laplacian Edge Detection
 generate map  
 create downscaled versions
