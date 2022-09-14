@@ -56,19 +56,25 @@ These steps are covered in-depth below:
 First, for clarity we can define each coordinate space we'll be using:
 
 * World Space
+
+  > ![World Space](https://user-images.githubusercontent.com/57042424/190225738-cd909d7e-2430-4536-8064-e6606257646a.png)
+
   > The global coordinate system used by Unity.
 
-![World Space](https://user-images.githubusercontent.com/57042424/190225738-cd909d7e-2430-4536-8064-e6606257646a.png)
 
 * Light Space
+  > ![Light Space](https://user-images.githubusercontent.com/57042424/190225774-65ba0b11-3eb7-4af8-b523-3b05789c7a97.png)
+
   > Light-space in this case is essentially world-space that is aligned to the direction of the main light. We can use this to get a normalized light-depth from each cascade.
 
-![Light Space](https://user-images.githubusercontent.com/57042424/190225774-65ba0b11-3eb7-4af8-b523-3b05789c7a97.png)
+
 
 * Cascade Space
+  > ![Cascade Space](https://user-images.githubusercontent.com/57042424/190225811-571fab67-402d-48e8-a2c2-7baa86b25f42.png)
+
   > The coordinate system defined by each cascade in the shadow map. Shadows are orthographically projected along the direction of their light source, so each cascade will have the same rotation. However, cascades vary in their scale and translation depending on the area they are trying to cover.
 
-![Cascade Space](https://user-images.githubusercontent.com/57042424/190225811-571fab67-402d-48e8-a2c2-7baa86b25f42.png)
+
 
 * Combined Shadow Space
   > Texture-space is equivalent to the UV coordinates of our soon-to-be Laplacian map. Our ultimate goal is to translate shadow data from texture space to cascade space. The Laplacian map exists in light-space. I'll go into further explanation of this diagram later (forgive the complexity).
