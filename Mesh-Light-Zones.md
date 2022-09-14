@@ -82,7 +82,12 @@ First, for clarity we can define each coordinate space we'll be using:
 ## Sampling the Shadow Map
 In order to perform edge detection on the shadow map, we must find a way to seamlessly combine all cascades contained within the shadow map. Each cascade exists in its own coordinate space, so we need to be able to translate from cascade-space coordinates to world-space, light-space, and texture-space.
 
-![Combined Shadow Space](https://user-images.githubusercontent.com/57042424/190226034-169fba38-21db-4b0f-80d5-20ac2dfc2e64.png)
+![Combined Shadow Space](https://user-images.githubusercontent.com/57042424/190242511-787f2bb3-86a6-4d86-a653-b4a639d87301.png)
+
+![Cascade Textures](https://user-images.githubusercontent.com/57042424/190244790-1a183cb4-7402-4060-846f-d02d71de20a4.png)
+
+![Combined Shadow Texture](https://user-images.githubusercontent.com/57042424/190244801-06e3a688-92a4-4e01-ae20-ec54d84bc39f.png)
+
 
 It may be difficult to picture, but the basic process is to get the light-space position of each texel in our Laplacian map. This does not have any depth (y-axis) information. We then translate that to world space and then to shadow space for each shadow cascade. Once we have done this, we can sample each cascade's depth. Using this depth (y-axis) along with the shadow coordinates we obtained earlier, we can transform back into world space to get coordinates that have been projected along the shadow's direction. We use this to compare distances along with various other calculations to determine which cascade can provide the best results (smaller cascades are preferable because they are higher resolution). Once everything has been filtered out, we are left with a single world-space position which we transform into light-space to get its depth (y-axis) relative to the light. 
 
@@ -92,7 +97,10 @@ create downscaled versions
 ## Generate Base Mesh
 compact ints
 chunks
-## Generate the Mesh
+## Generate and Render the Mesh
+
+![Light Calculations](https://user-images.githubusercontent.com/57042424/190245250-59dfb109-7af0-4989-a26f-c3d1b762f00d.png)
+
 ping pong
 parallelize quadtree
 render section of mesh
