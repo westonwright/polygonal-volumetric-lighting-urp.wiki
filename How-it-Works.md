@@ -6,7 +6,7 @@ Producing the volumetric lighting effect is a multi-step process that can be sim
 * Use the depth data to calculate atmospheric conditions for each texel  
 * Overlay the atmosphere onto the camera's output  
 
-These steps are covered in-depth below:
+These steps are covered in-depth below, however, I hope to make more detailed explanations of many of these steps in the future.
 
 First, for clarity we can define each coordinate space we'll be using:
 
@@ -59,5 +59,3 @@ Texture is blurred based on camera's depth buffer.
 Texture is upsampled to screen resolution, but uses the depth buffer to intelligently select the best pixel to sample.
 ## Composite
 Volume is calculated using the accumulated depth of the upsampled texture, then composited onto the main camera's texture. 
-
-I hope to make more detailed explanations of many of these steps in the future.
